@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greater Than The Grind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:      #000000;
+      --dark:       #0d0d0d;
+      --mid:        #737373;
+      --light-gray: #a9a9a9;
+      --off-white:  #fafafa;
+      --white:      #ffffff;
+      --red:        #EE3A39;
+      --red-dark:   #c62f2e;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 68px;
+    }
+
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: var(--white);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.48rem 1.15rem;
+      /* visually separate from plain links with a small gap */
+      margin-left: 0.6rem;
+      border-left: 1px solid rgba(255,255,255,0.12);
+      padding-left: 1.4rem;
+    }
+
+    .nav-cta:hover { background: var(--red-dark) !important; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 94vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent, transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      );
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 840px; }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.02;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero h1 em { color: var(--red); font-style: normal; }
+
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--light-gray);
+      max-width: 600px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.75;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 1rem 2.6rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      margin-left: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* ===================== SHARED LAYOUT ===================== */
+    section { padding: 5.5rem 2rem; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--mid);
+      max-width: 640px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+    }
+
+    /* ===================== PAIN — INTERLOCKING GRID ===================== */
+    .pain { background: var(--black); }
+    .pain .section-title { color: var(--white); }
+    .pain .section-sub   { color: var(--light-gray); }
+
+    /*
+      2x2 symmetrical grid with pseudo-border lines that make cards feel
+      connected / interlocking at the center.
+    */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid rgba(238,58,57,0.25);
+    }
+
+    .pain-card {
+      padding: 2.5rem 2.2rem;
+      position: relative;
+    }
+
+    /* inner dividers */
+    .pain-card:nth-child(1),
+    .pain-card:nth-child(2) {
+      border-bottom: 1px solid rgba(238,58,57,0.25);
+    }
+
+    .pain-card:nth-child(1),
+    .pain-card:nth-child(3) {
+      border-right: 1px solid rgba(238,58,57,0.25);
+    }
+
+    /* red corner accent at grid center */
+    .pain-card::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+    }
+
+    .pain-card:nth-child(1)::after { bottom: -5px; right: -5px; }
+    .pain-card:nth-child(2)::after { display: none; }
+    .pain-card:nth-child(3)::after { display: none; }
+    .pain-card:nth-child(4)::after { display: none; }
+
+    .pain-card h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .pain-card h3::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .pain-card p {
+      font-size: 0.91rem;
+      color: #888;
+      line-height: 1.7;
+      padding-left: 2.3rem; /* aligns with text after the dash */
+    }
+
+    /* ===================== ABOUT ===================== */
+    .about { background: var(--off-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-photo {
+      height: 540px;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .about-text p {
+      font-size: 0.97rem;
+      color: #444;
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 2.5rem;
+      margin: 2.2rem 0;
+      border-top: 1px solid #ddd;
+      border-bottom: 1px solid #ddd;
+      padding: 1.5rem 0;
+    }
+
+    .stat .num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .stat .lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 0.4rem;
+    }
+
+    /* ===================== COACHING ===================== */
+    .coaching { background: var(--white); }
+
+    .coaching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .coaching-card {
+      background: var(--off-white);
+      padding: 2.8rem;
+      border-bottom: 4px solid transparent;
+      transition: border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* push CTA button to bottom so both cards align */
+    .coaching-card ul { flex: 1; }
+    .coaching-card > .btn-primary { align-self: flex-start; margin-top: auto; }
+
+    .coaching-card:hover { border-color: var(--red); }
+
+    .coaching-card .tag {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .coaching-card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .coaching-card p {
+      font-size: 0.91rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .coaching-card ul { list-style: none; margin-bottom: 2.2rem; }
+
+    .coaching-card ul li {
+      font-size: 0.87rem;
+      color: #333;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .coaching-card ul li::before { content: '→'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+    /* ===================== TESTIMONIALS ===================== */
+    .testimonials { background: var(--dark); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Photo + name header — always same height */
+    .testi-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+      min-height: 64px;
+    }
+
+    .testi-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--red);
+      flex-shrink: 0;
+    }
+
+    .testi-name-block { display: flex; flex-direction: column; }
+
+    .testi-author {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .stars { color: var(--red); font-size: 0.75rem; margin-top: 0.2rem; }
+
+    .testi-card blockquote {
+      font-size: 0.9rem;
+      color: #bbb;
+      line-height: 1.75;
+      font-style: italic;
+      flex: 1;
+    }
+
+    /* ===================== LEAD MAGNET ===================== */
+    .lead-magnet {
+      background: var(--black);
+      color: var(--white);
+      border-top: 4px solid var(--red);
+    }
+
+    .lead-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .ebook-cover {
+      width: 200px;
+      flex-shrink: 0;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+
+    .ebook-cover img {
+      width: 100%;
+      display: block;
+    }
+
+    .lead-text .section-title { color: var(--white); margin-bottom: 0.8rem; }
+
+    .lead-text p {
+      font-size: 1rem;
+      color: var(--light-gray);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .optin-form {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      max-width: 600px;
+    }
+
+    .optin-form input {
+      padding: 0.95rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      border: none;
+      background: var(--white);
+      color: var(--black);
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .optin-form input:focus { outline: 2px solid var(--red); }
+
+    .optin-form button {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 0.95rem 1.6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .optin-form button:hover { background: var(--red-dark); }
+
+    .optin-consent {
+      margin-top: 0.9rem;
+      font-size: 0.72rem;
+      color: #555;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .optin-consent input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; }
+    .optin-consent a { color: var(--red); }
+
+    /* ===================== SPEAKING ===================== */
+    .speaking { background: var(--off-white); }
+
+    .speaking-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .speaking-photo {
+      height: 480px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .speaking-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .speaking-topics { list-style: none; margin: 1.8rem 0 2.5rem; }
+
+    .speaking-topics li {
+      font-size: 0.91rem;
+      color: #444;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .speaking-topics li::before { content: '▸'; color: var(--red); font-size: 0.8rem; }
+
+    /* ===================== CONTACT ===================== */
+    .contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info > p {
+      font-size: 0.94rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail { font-size: 0.87rem; color: #333; margin: 0.6rem 0; }
+    .contact-detail strong { color: var(--black); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      padding: 0.9rem 1.1rem;
+      border: 1px solid #ddd;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.87rem;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus { outline: none; border-color: var(--red); }
+
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.74rem;
+      color: var(--mid);
+      line-height: 1.55;
+      background: #fafafa;
+      border: 1px solid #eee;
+      padding: 0.9rem 1rem;
+    }
+
+    .consent-row input { margin-top: 3px; flex-shrink: 0; }
+    .consent-row a { color: var(--red); }
+
+    .contact-form button {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .contact-form button:hover { background: var(--red); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--black);
+      color: #555;
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .footer-links a {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #555;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--red); }
+
+    .footer-sms-notice {
+      font-size: 0.7rem;
+      color: #3a3a3a;
+      max-width: 660px;
+      margin: 1.5rem auto 0;
+      line-height: 1.65;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 1.5rem;
+    }
+
+    .footer-sms-notice a { color: var(--red); }
+
+    .footer-copy { font-size: 0.68rem; color: #3a3a3a; margin-top: 1rem; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 860px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .about-grid, .coaching-grid, .speaking-inner, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-photo, .speaking-photo { height: 280px; }
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; display: block; text-align: center; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .pain-card:nth-child(1),
+      .pain-card:nth-child(2) { border-right: none; }
+      .pain-card:nth-child(1),
+      .pain-card:nth-child(2),
+      .pain-card:nth-child(3) { border-bottom: 1px solid rgba(238,58,57,0.25); }
+      .pain-card:nth-child(4) { border-bottom: none; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .lead-inner { grid-template-columns: 1fr; text-align: center; }
+      .ebook-cover { margin: 0 auto; }
+      .optin-form { flex-direction: column; }
+      .optin-form input { min-width: unset; }
+      .optin-consent { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Greater <span>Than The</span> Grind</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#ebook" class="nav-cta">Free E-Book</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Men's Leadership &amp; Life Coaching</div>
+    <h1>Respected at Work.<br /><em>Extraordinary</em> at Home.</h1>
+    <p>You were made for more than surviving the grind. For over 20 years I've helped men lead with clarity, build real marriages, and become the fathers their kids actually need.</p>
+    <a href="#coaching" class="btn-primary">Start Here</a>
+    <a href="#ebook" class="btn-outline">Get Free E-Book</a>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain" id="pain">
+  <div class="container">
+    <div class="eyebrow">Sound Familiar?</div>
+    <h2 class="section-title" style="color:var(--white);">You're Killing It at Work.<br />Something's Off at Home.</h2>
+    <p class="section-sub">A lot of capable men carry pressure all day and bring the leftovers home. That's how marriages drift and homes lose their sense of calm.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <h3>Missing the Moments</h3>
+        <p>Your kids' childhood is happening right now. The grind keeps stealing moments you can never get back.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Marriage on Autopilot</h3>
+        <p>You and your wife have become logistics partners. The intimacy, the friendship, the spark — gone quiet.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Running on Empty</h3>
+        <p>Your family gets your leftovers. You show up depleted, reactive, and disconnected — and you know it.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No Roadmap</h3>
+        <p>Nobody taught you how to lead at home. There's no playbook — and the stakes couldn't be higher.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="assets/ezra/bio-pic-1.jpg" alt="Ezra" onerror="this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.parentElement.style.color='#555';this.parentElement.style.fontSize='0.8rem';this.parentElement.style.letterSpacing='0.1em';this.parentElement.innerHTML='[ PHOTO ]';" />
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">About</div>
+        <h2 class="section-title">I Help Men Lead Where It Matters Most</h2>
+        <p>I'm not here to add more to your plate. I'm here to help you change the temperature in your home — to lead with calm, repair fast, build respect, and become the kind of husband your wife can trust and follow.</p>
+        <p>For over 20 years as a pastor and coach, I've helped men lead with clarity and strength where it matters most. Not with hype or therapy talk. With simple rhythms, clear standards, and practical tools that actually work when you're tired and under pressure.</p>
+        <p>You don't need to choose between being present at home or effective at work. You can be both. It starts with one decision.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="num">20+</div><div class="lbl">Years Coaching</div></div>
+          <div class="stat"><div class="num">500+</div><div class="lbl">Men Helped</div></div>
+          <div class="stat"><div class="num">1</div><div class="lbl">Decision to Make</div></div>
+        </div>
+        <a href="#coaching" class="btn-primary">Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section class="coaching" id="coaching">
+  <div class="container">
+    <div class="eyebrow">Coaching</div>
+    <h2 class="section-title">Two Paths. One Goal.</h2>
+    <p class="section-sub">Whether you want focused 1-on-1 coaching or the accountability of a brotherhood, both paths are designed to help you become the man your family needs.</p>
+    <div class="coaching-grid">
+      <div class="coaching-card">
+        <div class="tag">1-on-1 Coaching</div>
+        <h3>Private Coaching</h3>
+        <p>Direct, personalized work tailored to where you are and where you want to go. No cookie-cutter programs — focused coaching built around your real life.</p>
+        <ul>
+          <li>Weekly 1-on-1 sessions</li>
+          <li>Personalized action plan and roadmap</li>
+          <li>Direct access between sessions</li>
+          <li>Honest accountability and real feedback</li>
+          <li>Clear next steps every single week</li>
+          <li>Full focus on your specific situation</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Let's Connect</a>
+      </div>
+      <div class="coaching-card">
+        <div class="tag">Group Coaching</div>
+        <h3>Community Coaching</h3>
+        <p>Do the work alongside other men who refuse to settle. Shared accountability, real conversations, and brotherhood that actually sticks.</p>
+        <ul>
+          <li>Small cohort format</li>
+          <li>Weekly live group sessions</li>
+          <li>Peer accountability network</li>
+          <li>Structured curriculum + live coaching</li>
+          <li>Community built to last long-term</li>
+          <li>Brotherhood that keeps you moving forward</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES placeholder -->
+<section id="courses" style="background:var(--off-white); padding:4rem 2rem;">
+  <div class="container">
+    <div class="eyebrow">Courses</div>
+    <h2 class="section-title">Coming Soon</h2>
+    <p class="section-sub">Self-paced courses for men who want to go deeper on their own schedule. Content coming soon.</p>
+  </div>
+</section>
+
+<!-- COMMUNITY placeholder -->
+<section id="community" style="background:var(--black); padding:4rem 2rem;">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--red);">Community</div>
+    <h2 class="section-title" style="color:var(--white);">Brotherhood Matters</h2>
+    <p class="section-sub" style="color:var(--light-gray);">You weren't built to do this alone. Connect with other men doing the same work. Community access coming soon.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--red);">What Men Are Saying</div>
+    <h2 class="section-title" style="color:var(--white);">Real Change. Real Men.</h2>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Brian Hodges Photo.jpg" alt="Brian Hodges" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>BH</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Brian Hodges</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"The teaching is practical and packed with clear action steps I could apply immediately at home and in everyday life. This wasn't just encouragement — it created real change. Ezra leads with excellence in the way he coaches men."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Andrew Paulsey copy.jpg" alt="Andrew Paulsey" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>AP</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Andrew Paulsey</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"This has been a catalyst for how I show up as a husband and father. Each session is practical, biblical, and gets right to the point. I walked away every week with something I could actually use."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Damion Hunter.jpg" alt="Damion Hunter" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>DH</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Damion Hunter</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"I was in the middle of an extremely demanding season in my marriage and life. This coaching helped me get equipped and grounded. I came in surviving — I left with tools to actually lead."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Louie Garza.jpg" alt="Louie Garza" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>LG</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Louie Garza</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"Greater Than The Grind has been a powerful catalyst for growth in my walk with God, my marriage, and my family. Each weekly call provided practical, biblical action steps I could immediately apply."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Evan Vanderbuilt.jpg" alt="Evan Vanderbuilt" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>EV</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Evan Vanderbuilt</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"This coaching felt like fresh oxygen that charged me up. I came in needing a primary role model and the practical tools to actually follow through. I found both."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Judah Trabulsi.jpg" alt="Judah Trabulsi" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>JT</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Judah Trabulsi</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"The accountability, the brotherhood, and the practical content — all of it combined into something that actually moved the needle at home. My wife noticed the change before I did."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Johnny Caldera.jpeg" alt="Johnny Caldera" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>JC</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Johnny Caldera</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"Simple, clear, direct. No fluff. The tools Ezra gives you work in the real world — when you're tired, under pressure, and your family needs the best version of you."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Josh Souls.jpeg" alt="Josh Souls" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>JS</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Josh Souls</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"I've done other programs. Nothing has come close to this in terms of real-world application. Ezra tells you what to do and then holds you accountable to actually doing it."</blockquote>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-header">
+          <img src="assets/testimonials/Patrick Malek.jpg" alt="Patrick Malek" class="testi-photo" onerror="this.outerHTML='<div class=\'testi-photo\' style=\'background:#222;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.7rem;font-weight:700;\'>PM</div>'" />
+          <div class="testi-name-block">
+            <div class="testi-author">Patrick Malek</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+        <blockquote>"My marriage was drifting. I knew it but didn't know how to stop it. This coaching gave me a clear path forward and the confidence to lead my family the way they deserve."</blockquote>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET / FREE EBOOK -->
+<section class="lead-magnet" id="ebook">
+  <div class="container">
+    <div class="lead-inner">
+      <div class="ebook-cover">
+        <img src="assets/ebook-front-cover.jpg" alt="Level Up Without Losing Out" onerror="this.parentElement.style.background='#1a1a1a';this.parentElement.style.height='260px';this.parentElement.style.display='flex';this.parentElement.style.alignItems='center';this.parentElement.style.justifyContent='center';this.parentElement.innerHTML='<span style=\'color:#555;font-size:0.8rem;\'>[ COVER ]</span>';" />
+      </div>
+      <div class="lead-text">
+        <div class="eyebrow" style="color:var(--red);">Free Resource</div>
+        <h2 class="section-title">Level Up Without Losing Out</h2>
+        <p>Discover how other husbands and fathers are building extraordinary families — without losing themselves in the process. No hype. No fluff. Just what works.</p>
+        <form class="optin-form" onsubmit="return false;">
+          <input type="text" placeholder="First Name" />
+          <input type="text" placeholder="Last Name" />
+          <input type="tel" placeholder="Phone Number" />
+          <input type="email" placeholder="Email Address" />
+          <button type="submit">Send My Free Guide</button>
+        </form>
+        <div class="optin-consent">
+          <input type="checkbox" id="ebook-sms-consent" />
+          <label for="ebook-sms-consent">
+            By checking this box, I consent to receive recurring automated SMS marketing messages from Greater Than The Grind, LLC at the number provided. Consent is not required to receive services. Msg &amp; data rates may apply. Reply STOP to opt out. View our <a href="https://greaterthanthegrind.com/privacy-policy" target="_blank">Privacy Policy</a>.
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section class="speaking" id="speaking">
+  <div class="container">
+    <div class="speaking-inner">
+      <div>
+        <div class="eyebrow">Speaking</div>
+        <h2 class="section-title">Bring This Message to Your Men</h2>
+        <p class="section-sub">Whether it's a men's conference, church retreat, corporate event, or leadership gathering — this message lands because it's real, practical, and meets men exactly where they are.</p>
+        <ul class="speaking-topics">
+          <li>Leading at Home When You're Running on Empty</li>
+          <li>The Grind Is Lying to You</li>
+          <li>How to Change the Temperature in Your Home</li>
+          <li>Calm, Strength, and the Modern Husband</li>
+          <li>Building a Legacy That Lasts</li>
+          <li>Becoming Greater Than the Grind</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Book Me to Speak</a>
+      </div>
+      <div class="speaking-photo">
+        <img src="assets/ezra/bio-pic-2.jpg" alt="Ezra speaking" onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;color:#555;font-size:0.8rem;letter-spacing:0.1em;\'>[ PHOTO ]</div>';" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 class="section-title">Not Sure Where to Start?</h2>
+        <p>Whether you're ready to jump in or just want to talk about where you want to go — reach out. Every message is read personally.</p>
+        <p class="contact-detail"><strong>Email:</strong> hello@greaterthanthegrind.com</p>
+        <p class="contact-detail"><strong>Phone:</strong> 737-235-6372</p>
+        <p class="contact-detail"><strong>Location:</strong> Round Rock, TX 78665</p>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="First Name" required />
+        <input type="text" placeholder="Last Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="tel" placeholder="Phone Number" />
+        <select>
+          <option value="" disabled selected>I'm interested in...</option>
+          <option>1-on-1 Coaching</option>
+          <option>Group Coaching</option>
+          <option>Speaking / Events</option>
+          <option>Free E-Book</option>
+          <option>General Question</option>
+        </select>
+        <textarea placeholder="Tell me a little about where you are and what you're looking for..."></textarea>
+        <div class="consent-row">
+          <input type="checkbox" id="contact-sms-consent" />
+          <label for="contact-sms-consent">
+            By checking this box, I consent to receive recurring automated SMS and marketing messages from Greater Than The Grind, LLC at the phone number provided. Consent is not required to receive services. Msg &amp; data rates may apply. Reply STOP to opt out at any time. View our <a href="https://greaterthanthegrind.com/privacy-policy" target="_blank">Privacy Policy</a>.
+          </label>
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Greater <span>Than The</span> Grind</div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#coaching">Coaching</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://greaterthanthegrind.com/privacy-policy" target="_blank">Privacy Policy</a></li>
+  </ul>
+  <div class="footer-sms-notice">
+    By providing your phone number and opting in on any form on this website, you agree to receive recurring automated SMS messages from Greater Than The Grind, LLC. Msg &amp; data rates may apply. Message frequency varies. Reply <strong>STOP</strong> to unsubscribe at any time. Reply <strong>HELP</strong> for assistance. Phone numbers are never sold or shared with third parties for marketing. View our <a href="https://greaterthanthegrind.com/privacy-policy" target="_blank">Privacy Policy</a>.
+  </div>
+  <div class="footer-copy">
+    &copy; 2026 Greater Than The Grind, LLC &nbsp;&bull;&nbsp; 5639 Sofia Pl, Round Rock, TX 78665 &nbsp;&bull;&nbsp; <a href="mailto:hello@greaterthanthegrind.com" style="color:var(--red);">hello@greaterthanthegrind.com</a><br />
+    Greater Than The Grind, LLC provides coaching, speaking, and educational content for personal development. We do not provide licensed therapy, counseling, or mental health services.
+  </div>
+</footer>
+
+</body>
+</html>
